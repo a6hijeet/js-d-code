@@ -1,4 +1,4 @@
-# 🎮 D-Code — Quote Decryption Puzzle Game
+# D-Code — Quote Decryption Puzzle Game
 
 D-Code is an interactive **cryptogram-style puzzle game** built using **HTML, CSS, and JavaScript (with jQuery)**.
 
@@ -11,7 +11,7 @@ If you make too many wrong guesses, you lose — solve it and you’ll see the f
 
 ---
 
-## 🧠 How the Game Works
+## How the Game Works
 
 - Loads a random quote from `data.csv`
 - Generates a random mapping (letters → numbers 1–26)
@@ -27,7 +27,7 @@ If you make too many wrong guesses, you lose — solve it and you’ll see the f
 
 ---
 
-## 🛠 Built With
+## Built With
 
 - **HTML** — structure
 - **CSS** — styling and layout
@@ -35,15 +35,27 @@ If you make too many wrong guesses, you lose — solve it and you’ll see the f
 
 ---
 
-## ✨ Features
+## Features
 
-- ✔️ Random quote every time
-- ✔️ New random mapping each game
-- ✔️ On-screen keyboard
-- ✔️ Physical keyboard support
-- ✔️ Arrow-key navigation
-- ✔️ Win / Lose states
-- ✔️ Quote metadata reveal
+- Random quote every time
+- New random mapping each game
+- On-screen keyboard
+- Physical keyboard support
+- Arrow-key navigation
+- Win / Lose states
+- Quote metadata reveal
 
 ---
 
+## Live Demo
+
+[Play Here (GitHub Pages - https://a6hijeet.github.io/js-d-code/)](https://a6hijeet.github.io/js-d-code/)
+
+---
+
+## Getting Started
+
+1. Clone this repo  
+   ```bash
+   git clone git@github.com:a6hijeet/js-d-code.git
+   cd js-d-code
