@@ -7,6 +7,16 @@ $(document).ready(function () {
     if (/^[A-Z]$/.test(key)) {
       handleKeyboardInput(key);
     }
+
+    if (key === "ARROWRIGHT") {
+      e.preventDefault();
+      moveToNextCell();
+    }
+
+    if (key === "ARROWLEFT") {
+      e.preventDefault();
+      moveToPrevCell();
+    }
   })
 
   $("#menu").on("click", function(e){
@@ -165,6 +175,83 @@ function handleKeyboardInput(letter) {
   }
 }
 
+function moveToNextCell() {
+  if (!activeCell) return;
+
+  let $next = activeCell.nextAll(".puzzle-char").find(".letter-box:not(.revealed)").filter(function () {
+    return !$(this).data("solved");
+  }).first();
+
+  if (!$next.length) {
+    $next = activeCell.closest(".puzzle-word")
+      .nextAll(".puzzle-word")
+      .find(".puzzle-char")
+      .first();
+    $next = getItem("next", $next);
+    if (!$next.length) {
+      $next = $("#puzzle-container").find(".puzzle-word")
+      .find(".puzzle-char:not(.static)")
+      .first();
+      $next = getItem("next", $next);
+    }
+  }
+
+  if ($next.length) {
+    $(".puzzle-char.active").removeClass("active");
+    $next.closest(".puzzle-char").addClass("active");
+    activeCell = $next.closest(".puzzle-char");
+  }
+}
+
+
+function moveToPrevCell() {
+  if (!activeCell) return;
+
+  let $prev = activeCell.prevAll(".puzzle-char").find(".letter-box:not(.revealed)").filter(function () {
+    return !$(this).data("solved");
+  }).last();
+
+  if (!$prev.length) {
+    $prev = activeCell.closest(".puzzle-word")
+      .prev(".puzzle-word")
+      .find(".puzzle-char")
+      .last();
+    $prev = getItem("prev", $prev);
+    if (!$prev.length) {
+      $prev = $("#puzzle-container").find(".puzzle-word")
+      .find(".puzzle-char:not(.static)")
+      .last();
+      $prev = getItem("prev", $prev);
+    }
+  }
+
+   if ($prev.length) {
+    $(".puzzle-char.active").removeClass("active");
+    $prev.closest(".puzzle-char").addClass("active");
+    activeCell = $prev.closest(".puzzle-char");
+  }
+}
+
+function getItem($direction, $ele){
+  if ($ele && $ele.find(".letter-box") && !$ele.find(".letter-box").hasClass("revealed")) {
+    return $ele;
+  }
+
+  let item = null;
+  if ($direction == "prev") {
+    item =  $ele.prevAll(".puzzle-char").find(".letter-box:not(.revealed)").filter(function () {
+      return !$(this).data("solved");
+    }).last();
+  }
+
+  if($direction == "next") {
+    item =  $ele.nextAll(".puzzle-char").find(".letter-box:not(.revealed)").filter(function () {
+      return !$(this).data("solved");
+    }).first();
+  }
+  return item;
+}
+
 function flashAndAdvance($cell, ms = 800) {
   setTimeout(() => {
     $cell.find(".letter-box").css("color", defaultColor);
@@ -203,8 +290,6 @@ function hideNumber(num) {
   if (allSolved) {
     $(`.puzzle-char[data-number="${num}"] .number`).addClass("hide");
     let key = $(`.puzzle-char[data-number="${num}"] .letter-box`).first().text();
-    console.log(key);
-    console.log($("#key-"+key))
     $("#key-"+key).addClass("disabled");
   }
 }
