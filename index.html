@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>D-Code</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="dark">
+  <h1>D - Code</h1>
+  <div id="menu">
+    <div id="menu-icon"></div>
+  </div>
+  <div class="controls hide" id="controls">
+    <div id="closeMenu">X</div>
+    <div class="options">
+      <div class="buttons showKeyboard active">
+        <button onclick="toggleKeyboard()">Enable Keyboard</button>
+      </div>
+      <div class="buttons">
+        <button onclick="toggleTheme()">Toggle Theme</button>
+      </div>
+    </div>
+  </div>
+  <div id="lives-container"></div>
+  <div id="puzzle-wrapper">
+    <div id="puzzle-container"></div>
+    <div id="status"></div>
+  </div>
+  <div id="keyboard"></div>
+  <script src="js/jquery.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
